@@ -417,6 +417,88 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
+        .contact-card-btn:hover {
+        background: rgba(139,92,246,0.1);
+        border-color: var(--primary-purple);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* ADD THIS HERE */
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .skill-category {
+        background: rgba(20,15,30,0.55);
+        border: 1px solid rgba(139,92,246,0.15);
+        border-radius: 28px;
+        padding: 2rem;
+        backdrop-filter: blur(20px);
+        transition: all 0.35s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skill-category::before {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle,
+        rgba(139,92,246,0.18), transparent 70%);
+        top: -80px;
+        right: -80px;
+    }
+
+    .skill-category:hover {
+        transform: translateY(-12px) scale(1.02);
+        border-color: #8b5cf6;
+        box-shadow:
+            0 0 30px rgba(139,92,246,0.15),
+            0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .skill-title {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        color: #d8b4fe;
+    }
+
+    .skills-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .skill-pill {
+        background: rgba(139,92,246,0.1);
+        border: 1px solid rgba(139,92,246,0.3);
+        color: #f3e8ff;
+        padding: 0.7rem 1.2rem;
+        border-radius: 999px;
+        transition: all 0.3s ease;
+    }
+
+    .skill-pill:hover {
+        background: #8b5cf6;
+        transform: scale(1.08);
+        box-shadow: 0 0 20px rgba(139,92,246,0.5);
+    }
+
+    @media (max-width: 768px) {
+        .skills-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* THEN YOUR @media WILL COME */
+
         @media (max-width: 1024px) {
             .hero { flex-direction: column; text-align: center; padding-top: 10rem; }
             .hero-content { max-width: 100%; margin-right: 0; }
@@ -425,6 +507,7 @@
             .btn-group { justify-content: center; }
             .contact-card-btn { width: 100%; }
         }
+
     </style>
 </head>
 <body>
@@ -443,7 +526,7 @@
                 <img src="https://drive.google.com/thumbnail?id=12EbuAYqe_pjYoi1DvuA52xnpIgEDcf7t&sz=w1000" alt="Anjini Pandey">
             </div>
             <div class="intro-name">Anjini Pandey</div>
-            <div class="intro-role">Software Engineer & Full-Stack Developer</div>
+            <div class="intro-role">CSE Student • Web Developer • Cloud & AI Enthusiast</div>
         </div>
     </div>
 
@@ -451,6 +534,7 @@
         <div class="logo">Anjini Pandey.</div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Work</a></li>
             <li><a href="#certifications">Certificates</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -459,9 +543,9 @@
 
     <header id="home" class="hero section">
         <div class="hero-content">
-            <h3 class="greeting">Software Engineer</h3>
+            <h3 class="greeting">Computer Science Student</h3>
             <h1 class="title">Crafting logic.<span class="highlight">Building experiences.</span></h1>
-            <p class="bio">I am Anjini Pandey, a B.Tech CSE student at VIT Vellore. I specialize in full-stack web development, AWS & Oracle OCI cloud computing, and leveraging generative AI to build modern digital products.</p>
+            <p class="bio">I am Anjini Pandey, a B.Tech CSE student at VIT Vellore. I am a B.Tech CSE student at VIT Vellore passionate about web development, cloud computing, and exploring generative AI. I enjoy building modern projects and constantly learning new technologies.</p>
             <div class="btn-group">
                 <a href="#projects" class="btn btn-primary">View Work</a>
                 <a href="https://drive.google.com/file/d/1g_Cj9RXy5367DA_ZQK4mxRMSBeBP5l69/view?usp=sharing" target="_blank" class="btn btn-outline">
@@ -475,7 +559,56 @@
             <img src="https://drive.google.com/thumbnail?id=12EbuAYqe_pjYoi1DvuA52xnpIgEDcf7t&sz=w1000" alt="Anjini Pandey Profile" class="profile-img-final">
         </div>
     </header>
+    <section id="skills" class="section">
+        <h2 class="section-title">
+            Tech <span class="highlight">Stack</span>
+        </h2>
 
+        <div class="skills-grid">
+
+            <div class="skill-category">
+                <h3 class="skill-title">💻 Languages</h3>
+                <div class="skills-wrap">
+                    <span class="skill-pill">C</span>
+                    <span class="skill-pill">C++</span>
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">Java</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-title">🌐 Web Development</h3>
+                <div class="skills-wrap">
+                    <span class="skill-pill">HTML</span>
+                    <span class="skill-pill">CSS</span>
+                    <span class="skill-pill">JavaScript</span>
+                    <span class="skill-pill">GitHub</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-title">🧠 Core CS</h3>
+                <div class="skills-wrap">
+                    <span class="skill-pill">DSA</span>
+                    <span class="skill-pill">OOP</span>
+                    <span class="skill-pill">DBMS</span>
+                    <span class="skill-pill">Problem Solving</span>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 class="skill-title">☁️ Cloud & Tools</h3>
+                <div class="skills-wrap">
+                    <span class="skill-pill">AWS</span>
+                    <span class="skill-pill">Oracle OCI</span>
+                    <span class="skill-pill">Git</span>
+                    <span class="skill-pill">VS Code</span>
+                    <span class="skill-pill">Generative AI</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
     <section id="projects" class="projects section">
         <h2 class="section-title">Selected <span class="highlight">Projects</span></h2>
         <div class="project-grid">
@@ -503,7 +636,7 @@
                         <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JS</span>
                     </div>
                 </div>
-                <a href="#" class="project-link">Launch Project →</a>
+                <a href="javascript:void(0)" class="project-link">Launch Project →</a>
             </div>
 
             <div class="glass-card project-card">
@@ -609,7 +742,7 @@
     <section id="contact" class="contact-section">
         <div class="contact-pre">Get In Touch</div>
         <h2 class="contact-title">Let's Connect</h2>
-        <p class="contact-subtitle">Whether it's a full-stack project, a discussion on cloud architecture, or exploring generative AI, my inbox is always open. Let's build the future together.</p>
+        <p class="contact-subtitle">Whether it's a full-stack project, a discussion on cloud architecture, or exploring generative AI, my inbox is always open. Feel free to connect for collaborations, projects, or opportunities.</p>
         
         <div class="contact-btn-group">
             
@@ -637,7 +770,7 @@
                 </div>
             </a>
 
-            <a href="#" target="_blank" class="contact-card-btn">
+            <a href="https://www.linkedin.com/in/anjini-pandey-76a479319" target="_blank" class="contact-card-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 <div class="contact-info-text">
                     <span class="contact-label">Network</span>
@@ -645,11 +778,11 @@
                 </div>
             </a>
 
-            <a href="#" target="_blank" class="contact-card-btn">
+            <a href="https://github.com/jini0703" target="_blank" class="contact-card-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 <div class="contact-info-text">
                     <span class="contact-label">Code</span>
-                    <span class="contact-value">GitHub Repository</span>
+                    <span class="contact-value">GitHub Profile</span>
                 </div>
             </a>
 
