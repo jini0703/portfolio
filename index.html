@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjini Pandey | Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-dark: #05030a;
+            --primary-purple: #8b5cf6;
+            --accent-blue: #a78bfa;
+            --text-main: #ffffff;
+            --text-muted: #a09eb0;
+            --glass-bg: rgba(20, 15, 30, 0.4);
+            --glass-border: rgba(139, 92, 246, 0.15);
+            --glow-purple: rgba(139, 92, 246, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            overflow-x: hidden;
+            /* Lenis handles the smooth scroll, removing native scroll-behavior */
+        }
+
+        /* GEOMETRIC BOX BACKGROUND */
+        #animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: var(--bg-dark);
+            overflow: hidden;
+        }
+
+        .bg-box {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(76, 29, 149, 0.05));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .box-1 {
+            width: 60vw;
+            height: 120vh;
+            top: -10%;
+            left: -20%;
+            border-radius: 40px;
+            transform: rotate(15deg);
+            background: linear-gradient(135deg, rgba(76, 29, 149, 0.3), transparent);
+        }
+
+        .box-2 {
+            width: 50vw;
+            height: 80vh;
+            bottom: -10%;
+            right: -5%;
+            border-top-left-radius: 80px;
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* PRELOADER / INTRO */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1a0f2e 0%, var(--bg-dark) 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .intro-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #8b5cf6, transparent);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+        }
+
+        .intro-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .intro-greeting {
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .profile-intro-img {
+            width: 240px;
+            height: 310px;
+            border-radius: 20px;
+            overflow: hidden;
+            opacity: 0;
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-intro-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+
+        .intro-name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #d8b4fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.9));
+            margin-bottom: 0.5rem;
+            opacity: 0;
+        }
+
+        .intro-role {
+            font-size: 1.2rem;
+            color: #ffffff;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 10%;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            opacity: 0;
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; color: var(--text-main); }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; font-weight: 400; transition: all 0.3s; font-size: 1rem; color: var(--text-muted); }
+        .nav-links a:hover { color: #fff; text-shadow: 0 0 10px var(--glow-purple); }
+
+        /* LAYOUTS */
+        .section { padding: 8rem 10% 5rem 10%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+
+        /* EXACT HERO SECTION MATCH */
+        .hero { flex-direction: row; align-items: center; justify-content: space-between; gap: 4rem; position: relative; }
+        .hero-content { 
+            flex: 1; 
+            max-width: 65%; 
+            margin-right: 3rem; 
+            z-index: 2;
+        }
+        
+        .greeting { 
+            font-weight: 600; 
+            letter-spacing: 3px; 
+            margin-bottom: 1.5rem; 
+            font-size: 1rem; 
+            color: #ffffff; 
+            text-transform: uppercase; 
+        }
+        .title { 
+            font-size: 6.5rem; 
+            font-weight: 800; 
+            line-height: 1.05; 
+            margin-bottom: 1.5rem; 
+            letter-spacing: -2px; 
+            color: #ffffff; 
+        }
+        .highlight { 
+            background: linear-gradient(180deg, #8b5cf6 0%, #4c1d95 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block; /* Drops it smoothly to the next line */
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.6)); /* Clean, deep shadow */
+        }
+        .bio { 
+            color: #e0e0e0; 
+            font-size: 1.2rem; 
+            margin-bottom: 2.5rem; 
+            line-height: 1.7; 
+            max-width: 90%; 
+            font-weight: 400; 
+        }
+        
+        .hero-image { flex: 0.8; display: flex; justify-content: flex-end; position: relative; z-index: 2; }
+        
+        .profile-img-final {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 4/5;
+            border-radius: 24px;
+            object-fit: cover;
+            object-position: center 20%; 
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.2);
+            background-color: #1a1025;
+        }
+
+        .btn-group { display: flex; gap: 1.5rem; }
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary { background: var(--text-main); color: var(--bg-dark); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,255,255,0.2); }
+        .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: var(--text-main); backdrop-filter: blur(10px); background: rgba(0,0,0,0.4); }
+        .btn-outline:hover { background: rgba(139, 92, 246, 0.1); transform: translateY(-3px); border-color: var(--primary-purple); }
+
+        /* GLASS CARDS */
+        .section-title { font-size: 3rem; margin-bottom: 4rem; text-align: center; font-weight: 800; color: #fff;}
+        .section-title .highlight { display: inline; filter: none; } /* Reset highlight behavior for section titles */
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.02), 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(139, 92, 246, 0.5);
+            background: rgba(30, 20, 45, 0.6);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(139, 92, 246, 0.15);
+        }
+
+        .skill-pill {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50px;
+            margin: 0.5rem 0.5rem 0 0;
+            font-size: 0.85rem;
+            color: #d8b4fe;
+        }
+
+        /* GRIDS */
+        .project-grid, .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-image {
+            height: 200px;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: #111;
+            border: 1px solid var(--glass-border);
+        }
+        .project-link { margin-top: auto; padding-top: 1.5rem; color: var(--text-main); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; }
+        .project-link:hover { gap: 1rem; color: #d8b4fe; text-shadow: 0 0 10px var(--glow-purple); }
+
+        /* CERTIFICATIONS */
+        .cert-card { gap: 1.2rem; padding: 2rem; justify-content: space-between; }
+        .cert-title-group { display: flex; align-items: flex-start; gap: 1rem; }
+        .cert-icon { font-size: 2rem; background: rgba(139, 92, 246, 0.15); padding: 1rem; border-radius: 16px; color: var(--text-main); border: 1px solid rgba(139, 92, 246, 0.2); }
+        .company { color: var(--text-muted); margin: 0.5rem 0; font-size: 0.95rem; }
+        
+        .cert-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .cert-btn:hover { background: rgba(139, 92, 246, 0.15); border-color: var(--primary-purple); }
+
+        /* CONTACT FOOTER */
+        .contact-section { 
+            text-align: center; 
+            padding: 8rem 10%; 
+            position: relative; 
+            overflow: hidden; 
+            background: #05030a;
+            border-top: 1px solid var(--glass-border);
+        }
+        .contact-pre {
+            color: #a78bfa; /* Changed from green to light purple */
+            font-family: 'Space Mono', monospace; /* New sleek font */
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .contact-title {
+            font-size: 4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .contact-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.6;
+        }
+        .contact-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        /* Expanded Contact Cards */
+        .contact-card-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: left;
+            min-width: 250px;
+        }
+        .contact-card-btn svg { width: 24px; height: 24px; opacity: 0.8; color: #a78bfa; }
+        
+        .contact-info-text { display: flex; flex-direction: column; }
+        .contact-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+        .contact-value { font-size: 0.95rem; font-weight: 500; }
+
+        .contact-card-btn:hover {
+            background: rgba(139,92,246,0.1);
+            border-color: var(--primary-purple);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 10rem; }
+            .hero-content { max-width: 100%; margin-right: 0; }
+            .title { font-size: 4rem; }
+            .hero-image { justify-content: center; width: 100%; margin-top: 3rem;}
+            .btn-group { justify-content: center; }
+            .contact-card-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="animated-bg">
+        <div class="box-1 bg-box"></div>
+        <div class="box-2 bg-box"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div id="preloader">
+        <div class="intro-particles" id="particleContainer"></div>
+        <div class="intro-container">
+            <div class="intro-greeting">WELCOME TO MY PORTFOLIO</div>
+            <div class="profile-intro-img">
+                <img src="https://drive.google.com/thumbnail?id=12EbuAYqe_pjYoi1DvuA52xnpIgEDcf7t&sz=w1000" alt="Anjini Pandey">
+            </div>
+            <div class="intro-name">Anjini Pandey</div>
+            <div class="intro-role">Software Engineer & Full-Stack Developer</div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">Anjini Pandey.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#certifications">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero section">
+        <div class="hero-content">
+            <h3 class="greeting">Software Engineer</h3>
+            <h1 class="title">Crafting logic.<span class="highlight">Building experiences.</span></h1>
+            <p class="bio">I am Anjini Pandey, a B.Tech CSE student at VIT Vellore. I specialize in full-stack web development, AWS & Oracle OCI cloud computing, and leveraging generative AI to build modern digital products.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">View Work</a>
+                <a href="https://drive.google.com/file/d/1g_Cj9RXy5367DA_ZQK4mxRMSBeBP5l69/view?usp=sharing" target="_blank" class="btn btn-outline">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Resume
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <img src="https://drive.google.com/thumbnail?id=12EbuAYqe_pjYoi1DvuA52xnpIgEDcf7t&sz=w1000" alt="Anjini Pandey Profile" class="profile-img-final">
+        </div>
+    </header>
+
+    <section id="projects" class="projects section">
+        <h2 class="section-title">Selected <span class="highlight">Projects</span></h2>
+        <div class="project-grid">
+            
+            <div class="glass-card project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #1e1b4b, #4c1d95);">🎨</div>
+                <div class="project-info">
+                    <h3>Pixel Canvas ✨</h3>
+                    <p class="company">Interactive Web Application</p>
+                    <p class="bio" style="font-size: 0.95rem; margin-bottom: 1rem;">A digital drawing tool 🖌️ allowing users to create custom grid sizes and select brush colors to design pixel artwork effortlessly.</p>
+                    <div class="tech-stack">
+                        <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JS</span>
+                    </div>
+                </div>
+                <a href="https://jini0703.github.io/all-tasks-project/ass2/index.html" target="_blank" class="project-link">Launch Project →</a>
+            </div>
+
+            <div class="glass-card project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #0f172a, #1e293b);">🏠</div>
+                <div class="project-info">
+                    <h3>Roommate Finder 🤝</h3>
+                    <p class="company">Full-Stack Platform</p>
+                    <p class="bio" style="font-size: 0.95rem; margin-bottom: 1rem;">A platform designed to help college students 🎓 find highly compatible roommates based on detailed lifestyle preferences and habits.</p>
+                    <div class="tech-stack">
+                        <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JS</span>
+                    </div>
+                </div>
+                <a href="#" class="project-link">Launch Project →</a>
+            </div>
+
+            <div class="glass-card project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #171717, #262626);">📂</div>
+                <div class="project-info">
+                    <h3>Web Dev Archive 🚀</h3>
+                    <p class="company">Repository</p>
+                    <p class="bio" style="font-size: 0.95rem; margin-bottom: 1rem;">A complete collection of all my front-end development assignments 💻, mini-projects, and creative UI experiments 💡.</p>
+                    <div class="tech-stack">
+                        <span class="skill-pill">HTML/CSS</span><span class="skill-pill">JavaScript</span>
+                    </div>
+                </div>
+                <a href="https://jini0703.github.io/all-tasks-project/" target="_blank" class="project-link">View Archive →</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="certifications" class="section">
+        <h2 class="section-title"><span class="highlight">Certificates</span></h2>
+        <div class="cert-grid">
+            
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">📊</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">Data Analytics Job Simulation</h3>
+                        <p class="company">Deloitte</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1efHEH9KRo4bxq3R2rVBqMl1BjYjZH8Do/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">☁️</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">AWS Technical Essentials</h3>
+                        <p class="company">Amazon Web Services</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1uaGQJrquk27VjzRtdsBkVxDoghC-5WQ7/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">🚀</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">AWS Cloud Practitioner Essentials</h3>
+                        <p class="company">Amazon Web Services</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/19kaKdouYiPSLp00ljn8716_HW7BxbO0A/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">🏆</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">AWS Certified Cloud Practitioner</h3>
+                        <p class="company">Amazon Web Services</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1JckMJHxKjGdKJ22bVjIUUTEKYjwTVgbR/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">🤖</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">Generative AI Foundations</h3>
+                        <p class="company">AWS Academy</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1CeTIbuE4dhv18fqQAgqTf3Jh4UjjYKXF/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">🧠</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">OCI AI Foundations Associate</h3>
+                        <p class="company">Oracle University (2025)</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1apE-tNuP4-TQnEtbBJY8J4MLftd-p4OJ/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+            <div class="glass-card cert-card">
+                <div class="cert-title-group">
+                    <div class="cert-icon">⚡</div>
+                    <div>
+                        <h3 style="font-size: 1.1rem;">OCI Gen AI Professional</h3>
+                        <p class="company">Oracle University (2025)</p>
+                    </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1G82QlCQBemn1brxuSzc42fiCGT7evboF/preview" target="_blank" class="cert-btn">View Credential ↗</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-pre">Get In Touch</div>
+        <h2 class="contact-title">Let's Connect</h2>
+        <p class="contact-subtitle">Whether it's a full-stack project, a discussion on cloud architecture, or exploring generative AI, my inbox is always open. Let's build the future together.</p>
+        
+        <div class="contact-btn-group">
+            
+            <a href="tel:+919958474205" class="contact-card-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <div class="contact-info-text">
+                    <span class="contact-label">Mobile</span>
+                    <span class="contact-value">+91 9958474205</span>
+                </div>
+            </a>
+
+            <a href="mailto:anjinipandey71@gmail.com" class="contact-card-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <div class="contact-info-text">
+                    <span class="contact-label">Personal Email</span>
+                    <span class="contact-value">anjinipandey71@gmail.com</span>
+                </div>
+            </a>
+            
+            <a href="mailto:anjini.pandey2024@vitstudent.ac.in" class="contact-card-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6"></path><path d="M22 10L12 14 2 10"></path><path d="M2 10V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4"></path></svg>
+                <div class="contact-info-text">
+                    <span class="contact-label">VIT Email</span>
+                    <span class="contact-value">anjini.pandey2024@vitstudent.ac.in</span>
+                </div>
+            </a>
+
+            <a href="#" target="_blank" class="contact-card-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <div class="contact-info-text">
+                    <span class="contact-label">Network</span>
+                    <span class="contact-value">LinkedIn Profile</span>
+                </div>
+            </a>
+
+            <a href="#" target="_blank" class="contact-card-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <div class="contact-info-text">
+                    <span class="contact-label">Code</span>
+                    <span class="contact-value">GitHub Repository</span>
+                </div>
+            </a>
+
+            <a href="#" class="contact-card-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <div class="contact-info-text">
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">Faridabad, India</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // INIT LENIS SCROLL
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP ANIMATIONS
+        window.onload = function() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Intro particles
+            function createParticles() {
+                const container = document.getElementById('particleContainer');
+                const particleCount = 70;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * window.innerWidth + 'px';
+                    particle.style.top = Math.random() * window.innerHeight + 'px';
+                    container.appendChild(particle);
+                    
+                    const duration = 1.2 + Math.random() * 1.2;
+                    const delay = Math.random() * 0.3;
+                    
+                    gsap.to(particle, { opacity: 1, duration: 0.4, delay: delay, ease: "power2.out" });
+                    gsap.to(particle, {
+                        x: (Math.random() - 0.5) * 300,
+                        y: (Math.random() - 0.5) * 300,
+                        opacity: 0,
+                        duration: duration,
+                        delay: delay + 0.6,
+                        ease: "power1.inOut",
+                        repeat: -1
+                    });
+                }
+            }
+            createParticles();
+
+            // Set initial states explicitly via JS
+            gsap.set([".intro-greeting", ".profile-intro-img", ".intro-name", ".intro-role", ".navbar", ".hero-content", ".hero-image"], { opacity: 0 });
+            gsap.set(".intro-container", { opacity: 1 }); 
+
+            const introTimeline = gsap.timeline();
+            
+            introTimeline.to(".intro-greeting", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" })
+            .to(".profile-intro-img", { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.5)" }, "-=0.2")
+            .to(".intro-name", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.3")
+            .to(".intro-role", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.3")
+            .to("#preloader", { opacity: 0, duration: 0.5, ease: "power2.inOut", delay: 1.5 })
+            .set("#preloader", { display: "none" })
+            .to(".navbar", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, "-=0.3")
+            .to(".hero-content", { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, "-=0.3")
+            .to(".hero-image", { opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.8");
+
+            // Scroll animations for cards
+            gsap.utils.toArray('.project-card').forEach((card, index) => {
+                gsap.from(card, {
+                    scrollTrigger: { trigger: card, start: "top 85%", toggleActions: "play none none reverse" },
+                    y: 50, opacity: 0, duration: 0.8, delay: index * 0.1, ease: "power3.out"
+                });
+            });
+
+            gsap.utils.toArray('.cert-card').forEach((card, index) => {
+                gsap.from(card, {
+                    scrollTrigger: { trigger: card, start: "top 90%", toggleActions: "play none none reverse" },
+                    scale: 0.9, opacity: 0, duration: 0.6, delay: index * 0.1, ease: "back.out(1.5)"
+                });
+            });
+
+            gsap.from(".contact-section > *", {
+                scrollTrigger: { trigger: ".contact-section", start: "top 80%" },
+                y: 30, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out"
+            });
+        };
+    </script>
+</body>
+</html>
